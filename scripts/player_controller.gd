@@ -11,9 +11,25 @@ var camera_pitch: float = -0.18
 @onready var camera_pivot: Node3D = $CameraPivot
 
 func _ready() -> void:
+    _setup_input_actions()
     camera_pivot.rotation.x = camera_pitch
     if not OS.has_feature("mobile"):
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _setup_input_actions() -> void:
+    _add_key_action("move_forward", KEY_W)
+    _add_key_action("move_back", KEY_S)
+    _add_key_action("move_left", KEY_A)
+    _add_key_action("move_right", KEY_D)
+    _add_key_action("jump", KEY_SPACE)
+    _add_key_action("sprint", KEY_SHIFT)
+
+func _add_key_action(action_name: String, key: Key) -> void:
+    if not InputMap.has_action(action_name):
+        InputMap.add_action(action_name)
+    var key_event := InputEventKey.new()
+    key_event.physical_keycode = key
+    InputMap.action_add_event(action_name, key_event)
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
