@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
 
@@ -8,6 +8,9 @@ background_color = Color(0.48, 0.68, 0.82, 1)
 ambient_light_source = 3
 ambient_light_color = Color(0.72, 0.76, 0.82, 1)
 ambient_light_energy = 0.8
+
+[sub_resource type="PlaneMesh" id="GroundMeshResource"]
+size = Vector2(240, 240)
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(240, 1, 240)
@@ -34,8 +37,7 @@ shadow_enabled = true
 position = Vector3(0, -0.5, 0)
 
 [node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
-mesh = PlaneMesh.new()
-mesh.size = Vector2(240, 240)
+mesh = SubResource("GroundMeshResource")
 
 [node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
 shape = SubResource("GroundShape")
@@ -45,7 +47,6 @@ position = Vector3(0, 1.1, 5)
 script = ExtResource("1_player")
 
 [node name="BodyMesh" type="MeshInstance3D" parent="Player"]
-position = Vector3(0, 0.0, 0)
 mesh = SubResource("PlayerMesh")
 
 [node name="BodyCollision" type="CollisionShape3D" parent="Player"]
