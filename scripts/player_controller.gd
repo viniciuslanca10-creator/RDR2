@@ -1,0 +1,54 @@
+extends CharacterBody3D
+
+@export var move_speed: float = 5.5
+@export var sprint_speed: float = 8.0
+@export var jump_velocity: float = 4.5
+@export var mouse_sensitivity: float = 0.003
+@export var touch_sensitivity: float = 0.006
+
+var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var camera_pitch: float = -0.18
+@onready var camera_pivot: Node3D = $CameraPivot
+
+func _ready() -> void:
+    camera_pivot.rotation.x = camera_pitch
+    if not OS.has_feature("mobile"):
+        Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+        _look(event.relative, mouse_sensitivity)
+    elif event is InputEventScreenDrag:
+        _look(event.relative, touch_sensitivity)
+    elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+        if not OS.has_feature("mobile"):
+            Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _look(delta: Vector2, sensitivity: float) -> void:
+    rotate_y(-delta.x * sensitivity)
+    camera_pitch = clamp(camera_pitch - delta.y * sensitivity, deg_to_rad(-65), deg_to_rad(35))
+    camera_pivot.rotation.x = camera_pitch
+
+func _physics_process(delta: float) -> void:
+    if not is_on_floor():
+        velocity.y -= gravity * delta
+    elif Input.is_action_just_pressed("jump"):
+        velocity.y = jump_velocity
+
+    var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+    var camera_basis := camera_pivot.global_transform.basis
+    var direction := camera_basis.x * input_vector.x + -camera_basis.z * input_vector.y
+    direction.y = 0.0
+    direction = direction.normalized()
+
+    var current_speed := sprint_speed if Input.is_action_pressed("sprint") else move_speed
+    if direction.length() > 0.0:
+        velocity.x = direction.x * current_speed
+        velocity.z = direction.z * current_speed
+    else:
+        velocity.x = move_toward(velocity.x, 0.0, current_speed * 5.0 * delta)
+        velocity.z = move_toward(velocity.z, 0.0, current_speed * 5.0 * delta)
+
+    move_and_slide()
