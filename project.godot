@@ -8,6 +8,10 @@ run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/description="Original open-world western prototype for Android, titled RDR2."
 
+[autoload]
+
+ContentPacks="*res://scripts/content_pack_manager.gd"
+
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
