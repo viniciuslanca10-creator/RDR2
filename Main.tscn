@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/cowboy_visual.gd" id="2_cowboy"]
 
-[sub_resource type="Environment" id="Environment_world]
+[sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
 background_color = Color(0.48, 0.68, 0.82, 1)
 ambient_light_source = 3
