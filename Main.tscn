@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/cowboy_visual.gd" id="2_cowboy"]
 
-[sub_resource type="Environment" id="Environment_world"]
+[sub_resource type="Environment" id="Environment_world]
 background_mode = 1
 background_color = Color(0.48, 0.68, 0.82, 1)
 ambient_light_source = 3
@@ -14,10 +15,6 @@ size = Vector2(240, 240)
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(240, 1, 240)
-
-[sub_resource type="CapsuleMesh" id="PlayerMesh"]
-radius = 0.42
-height = 1.8
 
 [sub_resource type="CapsuleShape3D" id="PlayerShape"]
 radius = 0.42
@@ -46,8 +43,12 @@ shape = SubResource("GroundShape")
 position = Vector3(0, 1.1, 5)
 script = ExtResource("1_player")
 
-[node name="BodyMesh" type="MeshInstance3D" parent="Player"]
-mesh = SubResource("PlayerMesh")
+[node name="ArthurMorganVisual" type="Node3D" parent="Player"]
+position = Vector3(0, 0, 0)
+script = ExtResource("2_cowboy")
+coat_color = Color(0.24, 0.12, 0.075, 1)
+shirt_color = Color(0.62, 0.48, 0.31, 1)
+hat_color = Color(0.12, 0.065, 0.035, 1)
 
 [node name="BodyCollision" type="CollisionShape3D" parent="Player"]
 shape = SubResource("PlayerShape")
@@ -61,3 +62,12 @@ collision_mask = 1
 
 [node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
 current = true
+
+[node name="JohnMarstonVisual" type="Node3D" parent="."]
+position = Vector3(-2.2, 1.0, 3.0)
+rotation = Vector3(0, 0.55, 0)
+script = ExtResource("2_cowboy")
+coat_color = Color(0.12, 0.16, 0.22, 1)
+shirt_color = Color(0.67, 0.63, 0.52, 1)
+hat_color = Color(0.09, 0.075, 0.06, 1)
+pants_color = Color(0.16, 0.17, 0.19, 1)
