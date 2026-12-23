@@ -60,7 +60,7 @@ func _build_hud() -> void:
 	stack.add_theme_constant_override("separation", 5)
 	panel.add_child(stack)
 	var title := Label.new()
-	title.text = "FRONTIER  •  VALE DA FRONTEIRA"
+	title.text = "RDR2  •  VALE DA FRONTEIRA"
 	title.add_theme_color_override("font_color", Color(0.95, 0.76, 0.48))
 	title.add_theme_font_size_override("font_size", 17)
 	stack.add_child(title)
