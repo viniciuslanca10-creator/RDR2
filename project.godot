@@ -1,12 +1,12 @@
 ; Engine configuration file.
-; Frontier: Definitive Edition - original Android western prototype.
+; RDR2 - original Android western prototype.
 config_version=5
 
 [application]
-config/name="Frontier: Definitive Edition"
+config/name="RDR2"
 run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
-config/description="Original open-world western prototype for Android."
+config/description="Original open-world western prototype for Android, titled RDR2."
 
 [display]
 window/size/viewport_width=1280
