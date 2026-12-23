@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/cowboy_visual.gd" id="2_cowboy"]
 [ext_resource type="Script" path="res://scripts/frontier_map.gd" id="3_map"]
+[ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="4_controls"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -75,3 +76,7 @@ coat_color = Color(0.12, 0.16, 0.22, 1)
 shirt_color = Color(0.67, 0.63, 0.52, 1)
 hat_color = Color(0.09, 0.075, 0.06, 1)
 pants_color = Color(0.16, 0.17, 0.19, 1)
+
+[node name="MobileControls" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("4_controls")
