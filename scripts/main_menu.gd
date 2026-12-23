@@ -18,7 +18,7 @@ func _ready() -> void:
         var cover := TextureRect.new()
         cover.texture = load(cover_path)
         cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-        cover.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+        cover.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
         cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
         root.add_child(cover)
 
