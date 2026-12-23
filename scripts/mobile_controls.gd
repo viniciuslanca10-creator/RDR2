@@ -10,17 +10,13 @@ func _ready() -> void:
     _add_button("▼", "move_back", Vector2(86, -96), Vector2(58, 58), Color(0.58, 0.62, 0.68), "")
     _add_button("▶", "move_right", Vector2(150, -160), Vector2(58, 58), Color(0.58, 0.62, 0.68), "")
 
-    # Botoes menores superiores e acoes principais em duas colunas.
-    _add_button("MENU", "interact", Vector2(-390, -350), Vector2(58, 58), Color(0.55, 0.57, 0.63), "")
-    _add_button("II", "aim", Vector2(-300, -350), Vector2(58, 58), Color(0.55, 0.57, 0.63), "")
-    _add_button("ALVO", "weapon", Vector2(-210, -350), Vector2(58, 58), Color(0.55, 0.57, 0.63), "")
-
-    _add_button("X", "interact", Vector2(-292, -252), Vector2(76, 76), Color(0.25, 0.62, 0.88), "INTERAGIR")
+    # Grupo de seis botoes em duas colunas, com ataque maior na parte inferior.
+    _add_button("X", "interact", Vector2(-292, -350), Vector2(76, 76), Color(0.25, 0.62, 0.88), "INTERAGIR")
     _add_button("Y", "weapon", Vector2(-164, -350), Vector2(76, 76), Color(0.82, 0.64, 0.25), "ARMA")
-    _add_button("LB", "aim", Vector2(-164, -252), Vector2(76, 76), Color(0.58, 0.62, 0.68), "MIRAR")
-    _add_button("B", "sprint", Vector2(-164, -154), Vector2(76, 76), Color(0.84, 0.34, 0.29), "CORRER")
+    _add_button("LB", "aim", Vector2(-292, -252), Vector2(76, 76), Color(0.58, 0.62, 0.68), "MIRAR")
+    _add_button("B", "sprint", Vector2(-164, -252), Vector2(76, 76), Color(0.84, 0.34, 0.29), "CORRER")
     _add_button("A", "jump", Vector2(-292, -154), Vector2(76, 76), Color(0.22, 0.68, 0.46), "PULAR")
-    _add_button("RB", "attack", Vector2(-292, -50), Vector2(112, 112), Color(0.91, 0.51, 0.16), "ATACAR")
+    _add_button("RB", "attack", Vector2(-164, -154), Vector2(112, 112), Color(0.91, 0.51, 0.16), "ATACAR")
 
 func _add_button(label_text: String, action: String, offset: Vector2, button_size: Vector2, ring_color: Color, caption: String) -> void:
     if not InputMap.has_action(action):
