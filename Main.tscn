@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/cowboy_visual.gd" id="2_cowboy"]
+[ext_resource type="Script" path="res://scripts/frontier_map.gd" id="3_map"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -21,6 +22,9 @@ radius = 0.42
 height = 1.8
 
 [node name="FrontierPrototype" type="Node3D"]
+
+[node name="FrontierMap" type="Node3D" parent="."]
+script = ExtResource("3_map")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_world")
