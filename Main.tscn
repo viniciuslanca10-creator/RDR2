@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="4_controls"]
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="5_menu"]
 [ext_resource type="Script" path="res://scripts/world_progression.gd" id="6_world"]
+[ext_resource type="Script" path="res://scripts/mobile_performance.gd" id="7_performance"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -94,3 +95,6 @@ script = ExtResource("5_menu")
 
 [node name="WorldProgression" type="Node" parent="."]
 script = ExtResource("6_world")
+
+[node name="MobilePerformance" type="Node" parent="."]
+script = ExtResource("7_performance")
