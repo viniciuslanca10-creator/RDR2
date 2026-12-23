@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#171d2b"/><stop offset=".48" stop-color="#a64f35"/><stop offset=".78" stop-color="#e69a50"/><stop offset="1" stop-color="#392b2a"/></linearGradient>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#62402f"/><stop offset="1" stop-color="#17191c"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#ffd58a" stop-opacity=".95"/><stop offset="1" stop-color="#f2a35d" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1280" height="720" fill="url(#sky)"/>
+<circle cx="920" cy="300" r="210" fill="url(#sun)"/><circle cx="920" cy="300" r="76" fill="#ffd18b" opacity=".88"/>
+<path d="M0 430 130 330 230 390 370 285 510 405 660 310 790 410 950 300 1110 405 1280 320V720H0Z" fill="#46343a"/>
+<path d="M0 490 170 410 320 470 480 385 650 480 830 390 1000 475 1160 395 1280 450V720H0Z" fill="#292a2d"/>
+<path d="M0 530 Q250 470 430 545 T820 520 T1280 500V720H0Z" fill="url(#ground)"/>
+<path d="M0 650 Q260 555 470 620 T850 600 T1280 625" fill="none" stroke="#bd8050" stroke-width="5" opacity=".45"/>
+<!-- distant town -->
+<g fill="#17191c"><path d="M90 510v-70h75v70zm12-70 25-24 25 24zM180 520v-92h105v92zm-8-92 60-42 60 42zM300 520v-60h80v60zM1070 520v-88h110v88zm-8-88 63-35 63 35z"/></g>
+<!-- horse and rider silhouette -->
+<g fill="#101316">
+ <path d="M515 515q-25-35-5-67l40-35 38 6 23 28 48 15 32 35-12 21-40-10-26-22-28 9-15 61h-18l3-62-24-5-19 65h-18l6-67z"/>
+ <path d="M558 413q-8-32 12-48l18-30 27 4 12 28-11 26-27 17z"/>
+ <path d="M580 343q-10-35 6-58l14 6 5 38 18 12-10 12z"/>
+ <path d="M570 355q-25-22-20-45l9-20 7 33 23 19z"/>
+ <path d="M588 320q-20-22-8-44l12 6 7 27z"/>
+ <path d="M582 310q-13-31 7-46l23 6 17 27-5 31-19 10z"/>
+ <path d="M579 277l-18-9 12-8 30 3 18 10z"/>
+ <path d="M601 326l17 14-8 35-19-4-10-23z"/>
+ <path d="M604 358l31 14 15 24-13 8-28-17-24-6z"/>
+ <path d="M615 393l-16 27-16-4 12-36z"/>
+</g>
+<!-- foreground cactus -->
+<g fill="#171d1a"><path d="M1100 620v-140q0-20 18-20t18 20v45h18v-25q0-16 15-16t15 16v48h-18v-30h-30v102z"/></g>
+<text x="640" y="115" text-anchor="middle" fill="#f4d5a5" font-family="Georgia,serif" font-size="26" letter-spacing="12">A TALE OF THE FRONTIER</text>
+<text x="640" y="205" text-anchor="middle" fill="#f6e3c2" stroke="#4b251c" stroke-width="2" paint-order="stroke" font-family="Georgia,serif" font-weight="bold" font-size="92" letter-spacing="7">FRONTIER</text>
+<text x="640" y="250" text-anchor="middle" fill="#f4c17f" font-family="Georgia,serif" font-size="25" letter-spacing="10">DEFINITIVE EDITION</text>
+<rect x="0" y="680" width="1280" height="40" fill="#0b0e12" opacity=".72"/>
+<text x="640" y="707" text-anchor="middle" fill="#d8c5a8" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">AN ORIGINAL WESTERN ADVENTURE</text>
+</svg>
