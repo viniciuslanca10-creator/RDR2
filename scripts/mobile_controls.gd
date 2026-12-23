@@ -67,21 +67,22 @@ func _add_button(label_text: String, action: String, offset: Vector2, button_siz
     b.button_up.connect(_release.bind(action))
     add_child(b)
 
-    var tag := Label.new()
-    tag.text = caption
-    tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    tag.add_theme_font_size_override("font_size", 10)
-    tag.add_theme_color_override("font_color", Color(0.83, 0.85, 0.88, 0.9))
-    tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    tag.anchor_left = b.anchor_left
-    tag.anchor_right = b.anchor_right
-    tag.anchor_top = 1.0
-    tag.anchor_bottom = 1.0
-    tag.offset_left = offset.x - 8
-    tag.offset_right = offset.x + button_size.x + 8
-    tag.offset_top = offset.y + button_size.y + 1
-    tag.offset_bottom = offset.y + button_size.y + 18
-    add_child(tag)
+    if caption != "dpad":
+        var tag := Label.new()
+        tag.text = caption
+        tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        tag.add_theme_font_size_override("font_size", 10)
+        tag.add_theme_color_override("font_color", Color(0.83, 0.85, 0.88, 0.9))
+        tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        tag.anchor_left = b.anchor_left
+        tag.anchor_right = b.anchor_right
+        tag.anchor_top = 1.0
+        tag.anchor_bottom = 1.0
+        tag.offset_left = offset.x - 8
+        tag.offset_right = offset.x + button_size.x + 8
+        tag.offset_top = offset.y + button_size.y + 1
+        tag.offset_bottom = offset.y + button_size.y + 18
+        add_child(tag)
 
 func _press(action: String) -> void:
     held_actions[action] = true
