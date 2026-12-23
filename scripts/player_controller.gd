@@ -5,6 +5,8 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.003
 @export var touch_sensitivity: float = 0.006
+@export var gamepad_look_sensitivity: float = 2.2
+@export var gamepad_deadzone: float = 0.18
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var camera_pitch: float = -0.18
@@ -24,12 +26,56 @@ func _setup_input_actions() -> void:
     _add_key_action("jump", KEY_SPACE)
     _add_key_action("sprint", KEY_SHIFT)
 
+    # Controles padrão de um controle Xbox/Bluetooth (layout XInput).
+    _add_joy_axis("move_left", JOY_AXIS_LEFT_X, -1.0)
+    _add_joy_axis("move_right", JOY_AXIS_LEFT_X, 1.0)
+    _add_joy_axis("move_forward", JOY_AXIS_LEFT_Y, -1.0)
+    _add_joy_axis("move_back", JOY_AXIS_LEFT_Y, 1.0)
+    _add_joy_button("jump", JOY_BUTTON_A)
+    _add_joy_button("sprint", JOY_BUTTON_B)
+    _add_joy_button("interact", JOY_BUTTON_X)
+    _add_joy_button("weapon", JOY_BUTTON_Y)
+    _add_joy_button("aim", JOY_BUTTON_LEFT_SHOULDER)
+    _add_joy_button("attack", JOY_BUTTON_RIGHT_SHOULDER)
+
 func _add_key_action(action_name: String, key: Key) -> void:
     if not InputMap.has_action(action_name):
         InputMap.add_action(action_name)
     var key_event := InputEventKey.new()
     key_event.physical_keycode = key
     InputMap.action_add_event(action_name, key_event)
+
+func _add_joy_axis(action_name: String, axis: JoyAxis, direction: float) -> void:
+    if not InputMap.has_action(action_name):
+        InputMap.add_action(action_name)
+    var joy_event := InputEventJoypadMotion.new()
+    joy_event.axis = axis
+    joy_event.axis_value = direction
+    InputMap.action_add_event(action_name, joy_event)
+
+func _add_joy_button(action_name: String, button: JoyButton) -> void:
+    if not InputMap.has_action(action_name):
+        InputMap.add_action(action_name)
+    var joy_event := InputEventJoypadButton.new()
+    joy_event.button_index = button
+    InputMap.action_add_event(action_name, joy_event)
+
+func _process(delta: float) -> void:
+    var pads := Input.get_connected_joypads()
+    if pads.is_empty():
+        return
+    var pad_id: int = pads[0]
+    var look_x := Input.get_joy_axis(pad_id, JOY_AXIS_RIGHT_X)
+    var look_y := Input.get_joy_axis(pad_id, JOY_AXIS_RIGHT_Y)
+    if absf(look_x) > gamepad_deadzone:
+        rotate_y(-look_x * gamepad_look_sensitivity * delta)
+    if absf(look_y) > gamepad_deadzone:
+        camera_pitch = clamp(
+            camera_pitch + look_y * gamepad_look_sensitivity * delta,
+            deg_to_rad(-65),
+            deg_to_rad(35)
+        )
+        camera_pivot.rotation.x = camera_pitch
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
