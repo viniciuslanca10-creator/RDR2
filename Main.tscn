@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/cowboy_visual.gd" id="2_cowboy"]
@@ -15,6 +15,10 @@ ambient_light_energy = 0.8
 
 [sub_resource type="PlaneMesh" id="GroundMeshResource"]
 size = Vector2(240, 240)
+
+[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
+albedo_color = Color(0.31, 0.38, 0.19, 1)
+roughness = 1.0
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(240, 1, 240)
@@ -41,6 +45,7 @@ position = Vector3(0, -0.5, 0)
 
 [node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("GroundMeshResource")
+material_override = SubResource("GroundMaterial")
 
 [node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
 shape = SubResource("GroundShape")
@@ -64,7 +69,7 @@ position = Vector3(0, 0.55, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot"]
 spring_length = 4.5
-collision_mask = 1
+collision_mask = 0
 
 [node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
 current = true
