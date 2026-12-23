@@ -19,14 +19,14 @@ func _mat(color: Color) -> StandardMaterial3D:
     m.roughness = 1.0
     return m
 
-func _mesh(mesh: PrimitiveMesh, node_name: String, pos: Vector3, scale_value: Vector3, material: Material, parent: Node = self) -> MeshInstance3D:
+func _mesh(mesh: PrimitiveMesh, node_name: String, pos: Vector3, scale_value: Vector3, material: Material) -> MeshInstance3D:
     var n := MeshInstance3D.new()
     n.name = node_name
     n.mesh = mesh
     n.position = pos
     n.scale = scale_value
     n.material_override = material
-    parent.add_child(n)
+    add_child(n)
     return n
 
 func _make_hills() -> void:
