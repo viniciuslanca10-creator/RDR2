@@ -10,6 +10,7 @@ extends CharacterBody3D
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var camera_pitch: float = -0.18
+var mounted_horse: bool = false
 @onready var camera_pivot: Node3D = $CameraPivot
 
 func _ready() -> void:
@@ -94,7 +95,9 @@ func _look(delta: Vector2, sensitivity: float) -> void:
     camera_pivot.rotation.x = camera_pitch
 
 func _physics_process(delta: float) -> void:
-    if not is_on_floor():
+    if mounted_horse:
+        velocity.y = 0.0
+    elif not is_on_floor():
         velocity.y -= gravity * delta
     elif Input.is_action_just_pressed("jump"):
         velocity.y = jump_velocity
@@ -106,6 +109,8 @@ func _physics_process(delta: float) -> void:
     direction = direction.normalized()
 
     var current_speed := sprint_speed if Input.is_action_pressed("sprint") else move_speed
+    if mounted_horse:
+        current_speed *= 1.0
     if direction.length() > 0.0:
         velocity.x = direction.x * current_speed
         velocity.z = direction.z * current_speed
