@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/cowboy_visual.gd" id="2_cowboy"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/world_progression.gd" id="6_world"]
 [ext_resource type="Script" path="res://scripts/mobile_performance.gd" id="7_performance"]
 [ext_resource type="Script" path="res://scripts/horse_mount.gd" id="8_horse"]
+[ext_resource type="Script" path="res://scripts/world_activities.gd" id="9_activities"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -102,3 +103,6 @@ script = ExtResource("7_performance")
 
 [node name="HorseMount" type="Node3D" parent="."]
 script = ExtResource("8_horse")
+
+[node name="WorldActivities" type="Node3D" parent="."]
+script = ExtResource("9_activities")
