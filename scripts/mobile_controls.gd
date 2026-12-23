@@ -5,10 +5,18 @@ extends CanvasLayer
 var held_actions: Dictionary = {}
 
 func _ready() -> void:
-    _add_button("▲", "move_forward", Vector2(86, -224), Vector2(58, 58), Color(0.58, 0.62, 0.68), "")
-    _add_button("◀", "move_left", Vector2(22, -160), Vector2(58, 58), Color(0.58, 0.62, 0.68), "")
-    _add_button("▼", "move_back", Vector2(86, -96), Vector2(58, 58), Color(0.58, 0.62, 0.68), "")
-    _add_button("▶", "move_right", Vector2(150, -160), Vector2(58, 58), Color(0.58, 0.62, 0.68), "")
+    var joystick := preload("res://scripts/virtual_joystick.gd").new()
+    joystick.name = "VirtualJoystick"
+    joystick.anchor_left = 0.0
+    joystick.anchor_right = 0.0
+    joystick.anchor_top = 1.0
+    joystick.anchor_bottom = 1.0
+    joystick.offset_left = 28.0
+    joystick.offset_right = 188.0
+    joystick.offset_top = -208.0
+    joystick.offset_bottom = -48.0
+    joystick.direction_changed.connect(_on_joystick_direction_changed)
+    add_child(joystick)
 
     # Grupo de seis botoes em duas colunas, com ataque maior na parte inferior.
     _add_button("X", "interact", Vector2(-292, -350), Vector2(76, 76), Color(0.25, 0.62, 0.88), "INTERAGIR")
@@ -93,4 +101,16 @@ func _release(action: String) -> void:
 
 func _exit_tree() -> void:
     for action in held_actions.keys():
+        Input.action_release(action)
+
+func _on_joystick_direction_changed(direction: Vector2) -> void:
+    _set_axis_action("move_left", maxf(0.0, -direction.x))
+    _set_axis_action("move_right", maxf(0.0, direction.x))
+    _set_axis_action("move_forward", maxf(0.0, -direction.y))
+    _set_axis_action("move_back", maxf(0.0, direction.y))
+
+func _set_axis_action(action: String, strength: float) -> void:
+    if strength > 0.05:
+        Input.action_press(action, strength)
+    else:
         Input.action_release(action)
