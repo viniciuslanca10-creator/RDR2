@@ -1,51 +1,55 @@
 extends CanvasLayer
-## Controles touch circulares com aneis luminosos, inspirados na referencia enviada.
+## Layout touch inspirado na referencia: aneis circulares finos, centro escuro,
+## direcional a esquerda e botoes de acao em duas colunas a direita.
 
 var held_actions: Dictionary = {}
 
 func _ready() -> void:
-    _add_button("▲", "move_forward", Vector2(82, -226), Vector2(62, 62), Color(0.48, 0.52, 0.56), "dpad")
-    _add_button("◀", "move_left", Vector2(18, -162), Vector2(62, 62), Color(0.48, 0.52, 0.56), "dpad")
-    _add_button("▼", "move_back", Vector2(82, -98), Vector2(62, 62), Color(0.48, 0.52, 0.56), "dpad")
-    _add_button("▶", "move_right", Vector2(146, -162), Vector2(62, 62), Color(0.48, 0.52, 0.56), "dpad")
+    _add_button("▲", "move_forward", Vector2(86, -224), Vector2(58, 58), Color(0.58, 0.62, 0.68), "")
+    _add_button("◀", "move_left", Vector2(22, -160), Vector2(58, 58), Color(0.58, 0.62, 0.68), "")
+    _add_button("▼", "move_back", Vector2(86, -96), Vector2(58, 58), Color(0.58, 0.62, 0.68), "")
+    _add_button("▶", "move_right", Vector2(150, -160), Vector2(58, 58), Color(0.58, 0.62, 0.68), "")
 
-    # Grupo de acoes no lado direito: aneis coloridos e centro escuro.
-    _add_button("Y", "weapon", Vector2(-174, -342), Vector2(76, 76), Color(0.82, 0.61, 0.20), "ARMA")
-    _add_button("LB", "aim", Vector2(-82, -250), Vector2(72, 72), Color(0.58, 0.61, 0.66), "MIRAR")
-    _add_button("X", "interact", Vector2(-270, -250), Vector2(76, 76), Color(0.20, 0.55, 0.83), "USAR")
-    _add_button("B", "sprint", Vector2(-82, -154), Vector2(76, 76), Color(0.82, 0.30, 0.24), "CORRER")
-    _add_button("A", "jump", Vector2(-270, -142), Vector2(76, 76), Color(0.22, 0.68, 0.42), "PULAR")
-    _add_button("RB", "attack", Vector2(-176, -142), Vector2(112, 112), Color(0.91, 0.49, 0.13), "ATACAR")
+    # Botoes menores superiores e acoes principais em duas colunas.
+    _add_button("MENU", "interact", Vector2(-390, -350), Vector2(58, 58), Color(0.55, 0.57, 0.63), "")
+    _add_button("II", "aim", Vector2(-300, -350), Vector2(58, 58), Color(0.55, 0.57, 0.63), "")
+    _add_button("ALVO", "weapon", Vector2(-210, -350), Vector2(58, 58), Color(0.55, 0.57, 0.63), "")
+
+    _add_button("X", "interact", Vector2(-292, -252), Vector2(76, 76), Color(0.25, 0.62, 0.88), "INTERAGIR")
+    _add_button("Y", "weapon", Vector2(-164, -350), Vector2(76, 76), Color(0.82, 0.64, 0.25), "ARMA")
+    _add_button("LB", "aim", Vector2(-164, -252), Vector2(76, 76), Color(0.58, 0.62, 0.68), "MIRAR")
+    _add_button("B", "sprint", Vector2(-164, -154), Vector2(76, 76), Color(0.84, 0.34, 0.29), "CORRER")
+    _add_button("A", "jump", Vector2(-292, -154), Vector2(76, 76), Color(0.22, 0.68, 0.46), "PULAR")
+    _add_button("RB", "attack", Vector2(-292, -50), Vector2(112, 112), Color(0.91, 0.51, 0.16), "ATACAR")
 
 func _add_button(label_text: String, action: String, offset: Vector2, button_size: Vector2, ring_color: Color, caption: String) -> void:
     if not InputMap.has_action(action):
         InputMap.add_action(action)
 
     var b := Button.new()
-    b.name = "Touch_" + action
+    b.name = "Touch_" + action + "_" + str(get_child_count())
     b.text = label_text
     b.focus_mode = Control.FOCUS_NONE
     b.custom_minimum_size = button_size
     b.size = button_size
-    b.add_theme_font_size_override("font_size", 18 if button_size.x < 90 else 23)
-    b.add_theme_color_override("font_color", Color(0.92, 0.94, 0.96, 1.0))
+    b.add_theme_font_size_override("font_size", 10 if label_text.length() > 2 else (16 if button_size.x < 90 else 24))
+    b.add_theme_color_override("font_color", Color(0.88, 0.9, 0.94, 0.96))
     b.add_theme_color_override("font_pressed_color", Color.WHITE)
-    b.add_theme_color_override("font_hover_color", Color.WHITE)
 
     var normal := StyleBoxFlat.new()
-    normal.bg_color = Color(0.035, 0.045, 0.06, 0.78)
+    normal.bg_color = Color(0.025, 0.035, 0.055, 0.68)
     normal.border_color = ring_color
-    normal.set_border_width_all(4)
+    normal.set_border_width_all(3)
     normal.set_corner_radius_all(100)
-    normal.content_margin_left = 2
-    normal.content_margin_right = 2
-    normal.content_margin_top = 2
-    normal.content_margin_bottom = 2
+    normal.content_margin_left = 1
+    normal.content_margin_right = 1
+    normal.content_margin_top = 1
+    normal.content_margin_bottom = 1
 
     var pressed := normal.duplicate() as StyleBoxFlat
-    pressed.bg_color = ring_color.darkened(0.48)
-    pressed.border_color = ring_color.lightened(0.35)
-    pressed.set_border_width_all(5)
+    pressed.bg_color = ring_color.darkened(0.42)
+    pressed.border_color = ring_color.lightened(0.32)
+    pressed.set_border_width_all(4)
     b.add_theme_stylebox_override("normal", normal)
     b.add_theme_stylebox_override("hover", normal)
     b.add_theme_stylebox_override("pressed", pressed)
@@ -62,17 +66,16 @@ func _add_button(label_text: String, action: String, offset: Vector2, button_siz
     b.offset_right = offset.x + button_size.x
     b.offset_top = offset.y
     b.offset_bottom = offset.y + button_size.y
-
     b.button_down.connect(_press.bind(action))
     b.button_up.connect(_release.bind(action))
     add_child(b)
 
-    if caption != "dpad":
+    if caption != "":
         var tag := Label.new()
         tag.text = caption
         tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        tag.add_theme_font_size_override("font_size", 10)
-        tag.add_theme_color_override("font_color", Color(0.83, 0.85, 0.88, 0.9))
+        tag.add_theme_font_size_override("font_size", 9)
+        tag.add_theme_color_override("font_color", Color(0.84, 0.86, 0.9, 0.88))
         tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
         tag.anchor_left = b.anchor_left
         tag.anchor_right = b.anchor_right
@@ -80,8 +83,8 @@ func _add_button(label_text: String, action: String, offset: Vector2, button_siz
         tag.anchor_bottom = 1.0
         tag.offset_left = offset.x - 8
         tag.offset_right = offset.x + button_size.x + 8
-        tag.offset_top = offset.y + button_size.y + 1
-        tag.offset_bottom = offset.y + button_size.y + 18
+        tag.offset_top = offset.y + button_size.y
+        tag.offset_bottom = offset.y + button_size.y + 16
         add_child(tag)
 
 func _press(action: String) -> void:
