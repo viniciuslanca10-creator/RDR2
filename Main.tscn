@@ -31,7 +31,7 @@ size = Vector3(240, 1, 240)
 radius = 0.42
 height = 1.8
 
-[node name="RDR2" type="Node3D"]
+[node name="GodOfWarLauncher" type="Node3D"]
 
 [node name="FrontierMap" type="Node3D" parent="."]
 script = ExtResource("3_map")
@@ -58,7 +58,7 @@ shape = SubResource("GroundShape")
 position = Vector3(0, 1.1, 5)
 script = ExtResource("1_player")
 
-[node name="ArthurMorganVisual" type="Node3D" parent="Player"]
+[node name="KratosPrototypeVisual" type="Node3D" parent="Player"]
 position = Vector3(0, 0, 0)
 script = ExtResource("2_cowboy")
 coat_color = Color(0.24, 0.12, 0.075, 1)
@@ -78,7 +78,7 @@ collision_mask = 0
 [node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D"]
 current = true
 
-[node name="JohnMarstonVisual" type="Node3D" parent="."]
+[node name="AtreusPrototypeVisual" type="Node3D" parent="."]
 position = Vector3(-2.2, 1.0, 3.0)
 rotation = Vector3(0, 0.55, 0)
 script = ExtResource("2_cowboy")
