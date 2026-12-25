@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build God of War Android Launcher APK
 on:
   push:
     branches: [main]
@@ -11,12 +11,6 @@ jobs:
     steps:
       - name: Baixar o projeto
         uses: actions/checkout@v4
-      - name: Baixar capa oficial do jogo
-        shell: bash
-        run: |
-          mkdir -p assets
-          curl -fL "https://cms-static-prod.ros.rockstargames.com/images/18izrhn535ym/2vUnWyJqEv4EUmevOAM2hq/3612b690f60c8cf2c862a89d4ad7922f/RDR2_FOB.jpg" -o assets/rdr2_cover.jpg
-          test -s assets/rdr2_cover.jpg
       - name: Configurar Java
         uses: actions/setup-java@v5
         with:
@@ -53,7 +47,7 @@ jobs:
       - name: Disponibilizar APK para baixar
         uses: actions/upload-artifact@v4
         with:
-          name: Frontier-Android-APK
+          name: God-of-War-PS4-Launcher-APK
           path: build/Android/Frontier.apk
           if-no-files-found: error
           retention-days: 30
