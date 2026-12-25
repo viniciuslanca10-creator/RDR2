@@ -1,15 +1,14 @@
 ; Engine configuration file.
-; RDR2 - original Android western prototype.
+; God of War PS4 file-selection launcher prototype for Android.
 config_version=5
 
 [application]
-config/name="RDR2"
+config/name="God of War PS4 Launcher"
 run/main_scene="res://Main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
-config/description="Original open-world western prototype for Android, titled RDR2."
+config/description="Launcher demonstrativo para selecionar arquivos próprios de God of War para PS4. Não executa jogos PS4 no Android."
 
 [autoload]
-
 ContentPacks="*res://scripts/content_pack_manager.gd"
 
 [display]
@@ -24,4 +23,4 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
 textures/vram_compression/import_etc2_astc=true
-environment/defaults/default_clear_color=Color(0.42, 0.62, 0.78, 1)
+environment/defaults/default_clear_color=Color(0.025, 0.035, 0.055, 1)
