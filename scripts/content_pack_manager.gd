@@ -1,24 +1,21 @@
 extends Node
-## Carrega pacotes PCK opcionais instalados em user://content_packs.
-## Os pacotes devem ser criados para esta mesma versao do projeto Godot.
-## Nenhum arquivo grande ou ficticio e incluido no APK base.
-
+## Gerencia o pacote base escolhido pelo jogador e pacotes PCK adicionais.
+## O pacote base deve ser um arquivo PCK compativel, obtido legalmente pelo usuario.
 signal pack_loaded(pack_path: String)
 signal pack_failed(pack_path: String, error_code: int)
-
+const PACK_DIR := "user://content_packs"
+const BASE_PACK_NAME := "rdr2_base.pck"
 var loaded_packs: Array[String] = []
 
 func _ready() -> void:
-	var directory := "user://content_packs"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
-	_load_installed_packs(directory)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(PACK_DIR))
+	_load_installed_packs()
 
-func _load_installed_packs(directory: String) -> void:
-	var dir := DirAccess.open(directory)
+func _load_installed_packs() -> void:
+	var dir := DirAccess.open(PACK_DIR)
 	if dir == null:
-		push_warning("Nao foi possivel abrir a pasta de pacotes de conteudo.")
+		push_warning("Nao foi possivel abrir a pasta de pacotes.")
 		return
-
 	var files: Array[String] = []
 	dir.list_dir_begin()
 	var file_name := dir.get_next()
@@ -28,9 +25,28 @@ func _load_installed_packs(directory: String) -> void:
 		file_name = dir.get_next()
 	dir.list_dir_end()
 	files.sort()
-
 	for file_name in files:
-		load_pack(directory.path_join(file_name))
+		load_pack(PACK_DIR.path_join(file_name))
+
+func has_base_pack() -> bool:
+	return loaded_packs.has(PACK_DIR.path_join(BASE_PACK_NAME))
+
+func import_base_pack(source_path: String) -> bool:
+	if source_path.is_empty() or not source_path.to_lower().ends_with(".pck"):
+		pack_failed.emit(source_path, ERR_INVALID_DATA)
+		return false
+	var destination := PACK_DIR.path_join(BASE_PACK_NAME)
+	var absolute_destination := ProjectSettings.globalize_path(destination)
+	if FileAccess.file_exists(destination):
+		var remove_error := DirAccess.remove_absolute(absolute_destination)
+		if remove_error != OK:
+			pack_failed.emit(source_path, remove_error)
+			return false
+	var copy_error := DirAccess.copy_absolute(source_path, absolute_destination)
+	if copy_error != OK:
+		pack_failed.emit(source_path, copy_error)
+		return false
+	return load_pack(destination)
 
 func load_pack(pack_path: String) -> bool:
 	if loaded_packs.has(pack_path):
@@ -38,13 +54,10 @@ func load_pack(pack_path: String) -> bool:
 	if not FileAccess.file_exists(pack_path):
 		pack_failed.emit(pack_path, ERR_FILE_NOT_FOUND)
 		return false
-
-	# false impede que DLC substitua arquivos do jogo base por acidente.
 	var result := ProjectSettings.load_resource_pack(pack_path, false)
 	if result:
 		loaded_packs.append(pack_path)
 		pack_loaded.emit(pack_path)
-		print("Pacote de conteudo carregado: ", pack_path)
 	else:
 		pack_failed.emit(pack_path, ERR_CANT_OPEN)
 		push_warning("Falha ao carregar pacote: " + pack_path)
