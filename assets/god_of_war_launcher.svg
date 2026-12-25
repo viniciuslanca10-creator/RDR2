@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#152b42"/><stop offset=".55" stop-color="#61798a"/><stop offset="1" stop-color="#18232d"/></linearGradient><linearGradient id="mount" x2="0" y2="1"><stop stop-color="#9aa9a8"/><stop offset="1" stop-color="#273a48"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#sky)"/>
+<path d="M0 390L180 190 300 340 480 120 690 390 850 170 1050 390 1180 230 1280 360V720H0Z" fill="url(#mount)"/>
+<path d="M0 470L240 350 420 465 620 300 830 480 1040 330 1280 470V720H0Z" fill="#1b3036"/>
+<path d="M0 590Q260 500 470 585T900 570T1280 540V720H0Z" fill="#101e25"/>
+<g opacity=".9" fill="#0a151c"><path d="M0 600L80 490 155 600 230 470 310 610 400 520 490 620V720H0Z"/><path d="M870 620L960 470 1045 620 1130 450 1210 610 1280 520V720H870Z"/></g>
+<g fill="#d9e0df" opacity=".85"><path d="M480 120L535 220 495 202 470 250 440 215Z"/><path d="M850 170L900 270 860 250 830 300 810 260Z"/></g>
+<rect y="0" width="1280" height="720" fill="#07111c" opacity=".25"/>
+</svg>
