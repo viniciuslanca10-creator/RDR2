@@ -1,67 +1,39 @@
 extends Node
-## Gerencia o pacote base escolhido pelo jogador e pacotes PCK adicionais.
-## O pacote base deve ser um arquivo PCK compativel, obtido legalmente pelo usuario.
-signal pack_loaded(pack_path: String)
-signal pack_failed(pack_path: String, error_code: int)
-const PACK_DIR := "user://content_packs"
-const BASE_PACK_NAME := "rdr2_base.pck"
-var loaded_packs: Array[String] = []
+## Registra um arquivo de jogo PS4 selecionado pelo proprio usuario.
+## A selecao nao executa nem converte o jogo de PS4 para Android.
+signal game_file_selected(file_path: String)
+signal selection_failed(file_path: String)
+
+const SETTINGS_PATH := "user://god_of_war_launcher.cfg"
+var selected_game_file: String = ""
 
 func _ready() -> void:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(PACK_DIR))
-	_load_installed_packs()
+	var config := ConfigFile.new()
+	if config.load(SETTINGS_PATH) == OK:
+		selected_game_file = str(config.get_value("game", "file_path", ""))
+		if not selected_game_file.is_empty() and not FileAccess.file_exists(selected_game_file):
+			selected_game_file = ""
 
-func _load_installed_packs() -> void:
-	var dir := DirAccess.open(PACK_DIR)
-	if dir == null:
-		push_warning("Nao foi possivel abrir a pasta de pacotes.")
-		return
-	var files: Array[String] = []
-	dir.list_dir_begin()
-	var file_name := dir.get_next()
-	while file_name != "":
-		if not dir.current_is_dir() and file_name.to_lower().ends_with(".pck"):
-			files.append(file_name)
-		file_name = dir.get_next()
-	dir.list_dir_end()
-	files.sort()
-	for file_name in files:
-		load_pack(PACK_DIR.path_join(file_name))
+func has_selected_game_file() -> bool:
+	return not selected_game_file.is_empty() and FileAccess.file_exists(selected_game_file)
 
-func has_base_pack() -> bool:
-	return loaded_packs.has(PACK_DIR.path_join(BASE_PACK_NAME))
-
-func import_base_pack(source_path: String) -> bool:
-	if source_path.is_empty() or not source_path.to_lower().ends_with(".pck"):
-		pack_failed.emit(source_path, ERR_INVALID_DATA)
+func select_game_file(file_path: String) -> bool:
+	var lower_path := file_path.to_lower()
+	if file_path.is_empty() or not FileAccess.file_exists(file_path) or not (lower_path.ends_with(".pkg") or lower_path.ends_with(".zip")):
+		selection_failed.emit(file_path)
 		return false
-	var destination := PACK_DIR.path_join(BASE_PACK_NAME)
-	var absolute_destination := ProjectSettings.globalize_path(destination)
-	if FileAccess.file_exists(destination):
-		var remove_error := DirAccess.remove_absolute(absolute_destination)
-		if remove_error != OK:
-			pack_failed.emit(source_path, remove_error)
-			return false
-	var copy_error := DirAccess.copy_absolute(source_path, absolute_destination)
-	if copy_error != OK:
-		pack_failed.emit(source_path, copy_error)
+	selected_game_file = file_path
+	var config := ConfigFile.new()
+	config.set_value("game", "file_path", selected_game_file)
+	var save_error := config.save(SETTINGS_PATH)
+	if save_error != OK:
+		selection_failed.emit(file_path)
 		return false
-	return load_pack(destination)
+	game_file_selected.emit(file_path)
+	return true
 
-func load_pack(pack_path: String) -> bool:
-	if loaded_packs.has(pack_path):
-		return true
-	if not FileAccess.file_exists(pack_path):
-		pack_failed.emit(pack_path, ERR_FILE_NOT_FOUND)
-		return false
-	var result := ProjectSettings.load_resource_pack(pack_path, false)
-	if result:
-		loaded_packs.append(pack_path)
-		pack_loaded.emit(pack_path)
-	else:
-		pack_failed.emit(pack_path, ERR_CANT_OPEN)
-		push_warning("Falha ao carregar pacote: " + pack_path)
-	return result
-
-func get_loaded_pack_count() -> int:
-	return loaded_packs.size()
+func clear_selection() -> void:
+	selected_game_file = ""
+	var config := ConfigFile.new()
+	config.set_value("game", "file_path", "")
+	config.save(SETTINGS_PATH)
